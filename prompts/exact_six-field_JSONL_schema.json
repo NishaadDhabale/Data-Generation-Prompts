@@ -1,0 +1,1 @@
+{"conversation_id":"conversations_<unique_id>","turn_id":"turn_<unique_id>","timestamp":"<timestamp>","context":"<Speaker 1>: <previous assistant message> <Speaker 2>: <previous participant response>","current_utterence":"<Speaker 1>: <current assistant message> <Speaker 2>: <current participant response>","label":"<TARGET_LABEL>"}
