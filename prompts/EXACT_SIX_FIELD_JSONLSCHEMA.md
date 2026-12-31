@@ -483,6 +483,91 @@ Verify:
 6. No generic speaker labels appear in the generated transcript.
 
 Reject or revise any record that fails these checks.
+
+### 3.8 Mandatory Semantic Speaker-Role Consistency
+
+Speaker identity validation must include both syntactic speaker attribution and semantic speaker-role consistency.
+
+Correct registered speaker names, alternating turns and chronological ordering are necessary but insufficient to establish valid speaker attribution.
+
+#### A. Syntactic speaker consistency
+
+Every generated record must maintain:
+
+1. Two distinct registered speaker names.
+2. A fixed assistant-to-name assignment.
+3. A fixed participant-to-name assignment.
+4. Correct speaker attribution throughout preceding and current exchanges.
+5. Correct chronological ordering.
+6. Assistant-first and participant-second ordering in the `current_utterence` field.
+
+#### B. Semantic speaker consistency
+
+Every utterance must remain consistent with the attributed speaker's established:
+
+- Conversational role.
+- Objectives and intentions.
+- Knowledge and responsibilities.
+- Personal circumstances and experiences.
+- Preferences and decisions.
+- Ownership of relevant objects, accounts, devices and appointments.
+- Family and interpersonal relationships.
+- Previously communicated actions and information.
+
+No unexplained exchange of semantic roles, personal circumstances, intentions, ownership or responsibilities between speakers is permitted.
+
+#### C. Consistency between context and current exchange
+
+The assistant and participant identities established within `context` must remain semantically consistent within `current_utterence`.
+
+The current participant response must be attributable to the same participant whose preceding messages establish the relevant concerns, preferences, intentions or circumstances.
+
+For changing-intent records, the earlier and current intentions must be attributed to the correct participant.
+
+For context-dependent records, contextual evidence must be attributed to the correct speaker or explicitly identified entity.
+
+When `context` is empty, the current exchange must independently preserve coherent and distinguishable assistant and participant roles.
+
+#### D. Personal-reference validation
+
+First-person, second-person and collective references must remain semantically consistent throughout the conversation.
+
+Validate references to personal possessions, appointments, accounts, previous actions, experiences, preferences, relationships and decision-making responsibilities.
+
+Do not mechanically prohibit first-person expressions or infer speaker identity from question-answer patterns.
+
+Natural collaborative dialogue and legitimate changes in conversational function are permitted when they remain consistent with the established speaker identities and conversational circumstances.
+
+#### E. Mandatory semantic validation
+
+Inspect the meaning of every preceding and current utterance in addition to checking speaker names and message ordering.
+
+Reject any record containing:
+
+- Unexplained semantic speaker-role reversal.
+- Incorrect ownership attribution.
+- Incorrect attribution of earlier intentions or preferences.
+- Inconsistent personal references.
+- Unexplained transfer of responsibilities between speakers.
+- Semantic contradiction between preceding speaker roles and the current exchange.
+
+Correct or regenerate the affected record and repeat all applicable validation checks before acceptance.
+
+A record that passes syntactic attribution but fails semantic attribution must not be included in the final dataset or receive a Pass status in the audit manifest.
+
+#### F. Schema preservation
+
+These requirements apply to both `context` and `current_utterence`.
+
+Semantic role assignments, ownership mappings, attribution explanations and validation results may be maintained internally or in a separate authorized audit artifact.
+
+They must not be added to the permanent JSONL record.
+
+The exact six-field structure, field names, field order and field types remain unchanged.
+
+This requirement is mandatory across all eight labels, all categories and all generation methods.
+
+
 ## 4. JSONL Formatting Requirements
 
 The final dataset must be directly copyable into a `.jsonl` file.
@@ -497,7 +582,7 @@ Example:
 
 ```jsonl
 {"conversation_id":"conversations_H7mQ2vLp","turn_id":"turn_B4xN9cRa","timestamp":"1:18","context":"","current_utterence":"Rachel: Is there anything else you would like me to explain about the registration? Daniel: No, that covers everything. I'd like to end the conversation here.","label":"END"}
-{"conversation_id":"conversations_K8pR4nXa","turn_id":"turn_P7mK2vLd","timestamp":"3:42","context":"Priya: I have already sent the requested information. Arjun: I can see the submission, but it is still being processed.","current_utterence":"Arjun: The submission has been received and is awaiting review. Priya: All right, I don't need to discuss anything further. Thank you.","label":"END"}
+{"conversation_id":"conversations_K8pR4nXa","turn_id":"turn_P7mK2vLd","timestamp":"3:42","context":"Arjun: Have you submitted the requested information? Priya: Yes, I have already sent it.","current_utterence":"Arjun: The submission has been received and is awaiting review. Priya: All right, I don't need to discuss anything further. Thank you.","label":"END"}
 ```
 
 The two records must be separated by an actual newline character.
@@ -550,6 +635,52 @@ The following are prohibited:
 These may be useful internally during generation or auditing, but they must never appear in the final six-field JSONL records.
 
 ---
+## 4.5 Mandatory Transcript Content Validation
+
+The `context` and `current_utterence` fields must contain plain-text conversational transcripts consisting exclusively of correctly attributed speaker messages.
+
+Both fields must satisfy the following mandatory requirements:
+
+1. No square bracket opening or closing characters.
+2. No transcript annotations or editorial descriptions of speech.
+3. No artificial noise markers or missing-content placeholders.
+4. No phonetic transcription notation unless explicitly required and authorized by the dataset specification.
+5. No Unicode replacement characters or artificial corruption symbols.
+6. No label names, category descriptions, classification explanations or generation-method metadata inserted as annotations.
+7. No empty current assistant or participant utterances.
+8. No unescaped line breaks that invalidate the JSONL record.
+
+These restrictions apply to the decoded string values of `context` and `current_utterence`. They do not prohibit required JSON structural syntax or explanatory notation in reference documents.
+
+Every record must be parsed using a standard JSON parser before acceptance.
+
+Perform both automated character-level validation and semantic transcript-content validation.
+
+Any violation requires rejection and regeneration followed by complete revalidation.
+
+No additional fields may be introduced.
+
+The final batch must contain zero prohibited transcript-content violations.
+### Natural STT Punctuation and Content Requirements
+
+Both `context` and `current_utterence` must follow the global natural spoken-language transcription standard.
+
+The following are mandatory:
+
+1. Zero three-dot ellipses.
+2. Zero Unicode ellipsis characters.
+3. Zero square bracket characters.
+4. Zero trailing commas at the end of individual speaker utterances.
+5. Zero artificial transcript annotations.
+6. Zero prohibited phonetic notation or artificial corruption characters.
+
+Ordinary punctuation, natural spoken fillers, repetitions, false starts, self-corrections and informal grammar are permitted.
+
+Do not remove natural speech characteristics merely to improve grammatical correctness.
+
+These restrictions apply to the decoded conversational string values, not the punctuation required by JSON syntax.
+
+Perform automated validation of prohibited patterns and independent semantic validation of realistic spoken-language content before releasing the dataset.
 
 ## 5. Final Validation Checklist
 

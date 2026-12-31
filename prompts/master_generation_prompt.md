@@ -68,6 +68,21 @@ Do not expand or narrow a category based on assumptions.
 Do not introduce new categories without user approval.
 
 If a scenario appears to conflict with the supplied definition, flag the issue for clarification rather than silently inventing a classification rule.
+## 2.1 Distinction Between Classification Authority and Dataset Representation
+
+Approved label definitions, category definitions, boundary rules and examples govern the semantic classification of conversational behaviour.
+
+However, explanatory notation appearing in these reference documents does not automatically become permissible content in generated dataset records.
+
+Reference examples may contain annotations, transcript markers, placeholders, descriptive expressions, role identifiers or illustrative formatting used to explain a classification concept.
+
+Such notation must not be copied into generated conversational transcripts when prohibited by the global dataset representation and schema requirements.
+
+The global dataset representation restrictions are mandatory across all labels, categories and generation methods, including when a category-specific prompt permits or does not explicitly prohibit a particular annotation.
+
+These restrictions govern how conversational evidence is represented. They do not change any approved classification definition, semantic boundary or category membership rule.
+
+Preserve the original classification behaviour while representing it through compliant, observable textual conversational evidence.
 
 # 3. PERMANENT DATA RECORD STRUCTURE
 
@@ -603,6 +618,282 @@ Keep the intended meaning recoverable for labels other than UNCLEAR.
 
 Do not confuse grammatical imperfection with unintelligibility.
 
+## 7.4A Mandatory Plain-Text Transcript Representation and Shortcut-Learning Prevention
+
+### A. Universal applicability
+
+This section applies to all eight labels, all approved categories, all eight generation methods, all preceding conversational exchanges and all current conversational exchanges.
+
+No category, including UNCLEAR, is exempt from these requirements.
+
+### B. Prohibition of transcript annotations
+
+The `context` and `current_utterence` fields must contain only speaker-attributed textual conversational content.
+
+Square bracket characters are strictly prohibited inside both transcript fields.
+
+Do not insert:
+
+- Descriptions of garbled, distorted or unintelligible speech.
+- Descriptions of silence, background sounds or overlapping speech.
+- Speech-recognition failure annotations.
+- Missing-word placeholders.
+- Descriptions of emotional reactions or non-verbal actions.
+- Classification hints.
+- Stage directions.
+- Artificial noise markers.
+- Explanations of what the participant supposedly attempted to communicate.
+
+Do not bypass this prohibition by replacing square brackets with parentheses, angle brackets, curly brackets, asterisks or unbracketed editorial annotations.
+
+This restriction applies to non-spoken annotations, not legitimate punctuation within actual spoken conversational content.
+
+### C. Reference examples are not output templates
+
+Any annotation or placeholder appearing in a label definition, category definition, boundary example or category-specific generation prompt must be interpreted as explanatory reference notation only.
+
+Do not reproduce prohibited reference notation in generated records.
+
+Generate an independently constructed, compliant transcript that preserves the relevant classification behaviour.
+
+### D. Realistic speech-to-text representation
+
+Represent transcription imperfections through plausible textual recognition outcomes.
+
+Depending on the target category, these may include:
+
+- Incorrectly recognised words.
+- Conflicting or disconnected word fragments.
+- Misrecognised sound-alike words.
+- Incomplete words and phrases.
+- Natural repetitions and restarts.
+- Missing essential linguistic information.
+- Incorrect segmentation of words.
+- Plausible severe recognition errors.
+
+Do not simulate corruption by inserting arbitrary keyboard characters, repetitive invented syllable patterns, International Phonetic Alphabet notation, artificial phonetic symbols or Unicode replacement characters.
+
+Use ordinary written characters appropriate to the language of the transcript.
+
+### E. UNCLEAR-specific representation principle
+
+For UNCLEAR records, the actual participant text must provide the evidence of unintelligibility, corruption or semantic unrecoverability.
+
+The generator must not describe the speech as unintelligible instead of representing the available textual communication.
+
+Neither the participant's communicated meaning nor intention should be artificially reconstructed when the approved category requires it to remain unrecoverable.
+
+Do not automatically classify unusual words, unfamiliar languages, accents, ordinary spelling errors or grammatical mistakes as UNCLEAR.
+
+The classification must remain valid after considering the complete contextual interaction.
+
+### F. Prevention of label-associated surface patterns
+
+No label or category should become identifiable primarily through:
+
+- Special punctuation.
+- Character sets.
+- Transcript annotations.
+- Repeated artificial corruption patterns.
+- Formatting conventions.
+- Repeated keyword cues.
+- Metadata or descriptions of classification behaviour.
+
+Classification must depend on the actual conversational evidence and approved contextual decision rules.
+
+### G. Mandatory rejection and regeneration
+
+Reject any generated record containing prohibited annotations, square brackets, artificial corruption symbols or other classification-revealing representation artifacts.
+
+Do not merely remove the prohibited marker if doing so leaves an empty, unnatural or incorrectly classified participant response.
+
+Independently regenerate the affected response or complete conversation while preserving its assigned category, generation method and context-length allocation.
+
+### H. Batch-level release gate
+
+Before delivery, programmatically inspect every `context` and `current_utterence` field.
+
+The number of records containing prohibited square bracket characters must be exactly zero.
+
+Perform an additional semantic review to detect annotations disguised through other punctuation or ordinary words.
+
+A batch must not be released until these checks and the existing classification, structural diversity and schema checks have passed.
+### Mandatory Cross-Label Distribution of Natural Spoken-Language Features
+
+Natural spoken-language characteristics are a universal dataset requirement and must not be restricted to UNCLEAR, linguistically difficult examples or the Real-world noisy generation method.
+
+Every generated batch, regardless of its target label or category, must include a meaningful and naturally distributed representation of:
+
+- Filled pauses: uh, um, erm, ah, hmm, mm.
+- Conversational fillers: well, like, you know, I mean, actually, basically, so.
+- Natural acknowledgements and interjections.
+- Word and phrase repetitions.
+- False starts and restarts.
+- Self-corrections.
+- Thinking-aloud expressions.
+- Informal grammatical constructions.
+- Natural variations in conversational fluency.
+
+These characteristics must be distributed across all eight generation methods wherever naturally compatible with the intended conversational construction.
+
+Apply these characteristics to both assistant and participant utterances, including preceding context and current exchanges.
+
+Do not reserve spoken-language imperfections for difficult or noisy examples. Canonical, boundary, implicit, context-dependent, changing-intent and distractor examples must also resemble realistic human speech.
+
+Do not mechanically insert fillers into every record or use the same filler in the same position across multiple conversations.
+
+Include an appropriate mixture of fluent, mildly disfluent and heavily disfluent speech. Preserve natural variation in filler frequency, location and type.
+
+No label or category may become disproportionately associated with a particular filler, speech imperfection or level of fluency.
+
+The presence or absence of fillers must never independently determine classification.
+
+During independent batch validation, explicitly review the distribution of natural spoken-language features across the generation methods.
+
+Reject batches that consist predominantly of polished written dialogue or restrict spoken-language features to only one generation method.
+
+This requirement is mandatory across the entire dataset generation framework and applies without requiring modifications to individual category prompts.
+
+## 7.4B Mandatory Natural Spoken-Language and Realistic STT Transcript Standard
+
+### A. Universal applicability
+
+This standard applies to all eight labels, all approved categories, all eight generation methods, and both the `context` and `current_utterence` fields.
+
+Generated conversations must resemble actual spoken interactions captured by a speech-to-text system rather than scripted written dialogues or artificially corrupted text.
+
+### B. Natural spoken-language characteristics
+
+Where contextually appropriate, incorporate naturally occurring spoken-language features, including:
+
+- Filled pauses such as uh, um, erm, ah, hmm and mm.
+- Conversational fillers such as like, you know, I mean, well, actually, basically and so.
+- Thinking-aloud expressions.
+- Repeated words, phrases and sentence openings.
+- False starts and natural restarts.
+- Self-corrections and reformulations.
+- Interrupted or partially completed words.
+- Changes in grammatical construction during speech.
+- Informal and imperfect grammar.
+- Incomplete but contextually appropriate sentences.
+- Natural contractions.
+- Varying speech fluency and sentence lengths.
+- Spontaneous transitions between thoughts.
+
+Preserve these features when they contribute to realistic conversational speech.
+
+Do not unnecessarily polish spoken dialogue into formal written English.
+
+### C. Natural distribution of speech imperfections
+
+Do not insert fillers mechanically into every utterance.
+
+Vary the frequency, placement, type and combination of disfluencies according to the speaker, conversational situation, emotional state and communication purpose.
+
+Include fluent speech, mildly disfluent speech and more heavily disfluent speech across every compatible label and generation method.
+
+Do not associate a specific filler, repetition pattern, grammatical imperfection or speech characteristic exclusively with one classification label.
+
+Ordinary hesitation, repetition, informal grammar and self-correction must not automatically imply UNCLEAR or any other label.
+
+### D. Punctuation restrictions
+
+Use ordinary punctuation consistent with the intended speech-to-text representation.
+
+Natural commas, periods, question marks, apostrophes and occasional hyphens representing interrupted words are permitted.
+
+The following are prohibited:
+
+- Three-dot ellipses.
+- Unicode ellipsis characters.
+- Repeated punctuation used to indicate missing speech.
+- Trailing commas at the end of speaker utterances.
+- Artificial pause notation.
+- Repeated dashes inserted to simulate unintelligibility.
+- Bracketed or otherwise formatted transcript annotations.
+- Decorative or exaggerated punctuation.
+
+Represent hesitation through actual spoken fillers, repetitions, false starts and natural reformulations rather than artificial punctuation.
+
+An unfinished utterance does not require an ellipsis or annotation. Preserve the available spoken words without inventing missing content.
+
+### E. Realistic speech recognition errors
+
+When generating speech recognition imperfections, prioritize plausible transcription outcomes involving:
+
+- Incorrectly recognized ordinary words.
+- Sound-alike word substitutions.
+- Incorrect word segmentation.
+- Missing or incorrectly recognized function words.
+- Repeated recognized words.
+- Incorrectly recognized phrases.
+- Incomplete recognition of meaningful expressions.
+- Severe recognition errors that prevent semantic recovery, when required by the target category.
+
+Do not manufacture unintelligibility through repetitive invented syllables, arbitrary consonant clusters, random keyboard characters or mechanically truncated words.
+
+The generated text must resemble a plausible textual output of a speech recognition system.
+
+### F. Label-independent speech realism
+
+Spoken-language disfluencies are representation characteristics, not classification categories.
+
+The same natural fillers, repetitions, false starts and speech recognition imperfections may occur across different labels.
+
+The classification must be determined by the participant's conversational function and the relevant context, not by the presence of speech imperfections.
+
+For UNCLEAR, the available textual communication must remain genuinely unrecoverable under the approved category definition.
+
+For other labels, the intended conversational function must remain identifiable despite any imperfections.
+
+### G. Mandatory anti-shortcut validation
+
+Inspect each batch for systematic associations between classification labels and:
+
+- Fillers.
+- Special punctuation.
+- Repeated interruptions.
+- Artificially corrupted words.
+- Unusual character patterns.
+- Repeated sentence fragments.
+- Consistent transcription artifacts.
+
+Reject constructions that make the target label predictable primarily from these surface features.
+
+### H. Final acceptance criteria
+
+A generated conversation must sound like plausible human speech captured through an ordinary speech-to-text system.
+
+Reject records that resemble theatrical scripts, deliberately corrupted text, artificially inserted pauses, repetitive phonetic fragments or polished written essays rather than realistic conversational transcripts.
+
+Validate speech realism independently of classification correctness, schema compliance and generation-method allocation.
+
+### Mandatory Spoken-Filler Coverage and Validation
+
+Natural filled pauses must be represented across every generated batch, regardless of the target label or category.
+
+As an initial minimum coverage requirement, at least **37% of records in each batch** must contain one or more naturally occurring filled pauses within the current participant response. Round up the minimum required record count to the nearest whole number.
+
+Every applicable generation method must include examples containing natural filled pauses.
+
+Filled pauses include uh, um, erm, hmm, mm, ah and other plausible spoken hesitation expressions.
+
+Additional conversational fillers, including well, like, you know, I mean and actually, must also be represented naturally throughout the conversations.
+
+Distribute fillers across different positions in utterances, conversational circumstances, speakers and levels of fluency.
+
+Do not satisfy this requirement through mechanical insertion, uniform placement or repetitive sentence templates.
+
+Filled pauses must not alter the approved classification of the response.
+
+Calculate filled-pause coverage separately for current participant responses, current assistant responses and preceding conversational history.
+
+If the minimum current-participant coverage of 37% is not achieved, revise the affected batch and repeat validation before delivery.
+
+This requirement applies uniformly across all eight labels, every category and all compatible generation methods.
+
+Do not associate filled pauses exclusively with UNCLEAR, hesitant agreement or real-world noisy examples.
+
 ## 7.5 Multi-intent utterances
 
 Generate realistic exchanges containing multiple signals.
@@ -1030,6 +1321,187 @@ Reject or revise a record if:
 - The current assistant and participant turns are reversed.
 
 A record that passes classification but fails speaker attribution is not valid.
+## 10.7 Mandatory Semantic Speaker-Role Consistency and Attribution Validation
+
+### A. Pre-generation semantic role assignment
+
+Before generating each independent conversation, establish both the registered speaker-name assignment and the semantic conversational role of each speaker.
+
+The internal generation plan must identify:
+
+- The assistant's registered name.
+- The participant's registered name.
+- Each speaker's conversational role in the selected scenario.
+- Each speaker's objectives, intentions, responsibilities and relevant circumstances.
+- The origin of the problem, request, preference or discussion.
+- Ownership or control of relevant objects, devices, accounts, appointments, decisions and personal information.
+- Relevant knowledge, experiences and relationships attributed to each speaker.
+
+Establish these assignments before generating any preceding or current conversational exchange.
+
+Maintain the assignments consistently throughout the entire conversation.
+
+Do not introduce this planning information as additional fields in the permanent JSONL dataset.
+
+### B. Distinction between syntactic and semantic speaker consistency
+
+Speaker attribution must satisfy two independent requirements:
+
+**Syntactic speaker consistency:**
+
+- Correct registered speaker names.
+- Fixed speaker-name-to-role mapping.
+- Correct chronological ordering.
+- Correct attribution of every utterance.
+- Assistant-first and participant-second ordering within the current exchange.
+
+**Semantic speaker consistency:**
+
+- Continuity of conversational roles and objectives.
+- Correct ownership of personal circumstances and information.
+- Consistent attribution of intentions, preferences, experiences and decisions.
+- Coherent progression of each speaker's knowledge and responsibilities.
+- Absence of unexplained speaker-role reversals.
+
+Correct names and alternating speaker turns alone do not establish semantic speaker consistency.
+
+Both requirements must independently pass validation.
+
+### C. Mandatory semantic role continuity
+
+Every preceding and current utterance must remain consistent with the established semantic role and circumstances of its attributed speaker.
+
+Do not transfer a speaker's personal problem, objective, request, preference, possession, responsibility or experience to the other speaker without an explicitly established conversational development.
+
+In particular:
+
+- A speaker requesting assistance must not unexpectedly become the provider of assistance for that same personal problem.
+- A speaker providing assistance must not unexpectedly become the owner of the problem being addressed.
+- A participant's original preference must not be incorrectly attributed to the assistant.
+- An assistant's earlier intention must not be treated as the participant's intention.
+- A speaker's previous action or experience must not become the other speaker's action or experience without contextual justification.
+- The current participant response must remain coherent with the participant's preceding messages and established circumstances.
+
+A change in conversational function is permitted when it is naturally and coherently established within the conversation. An unexplained exchange of identities, intentions or personal circumstances is not permitted.
+
+### D. First-person, second-person and ownership consistency
+
+Independently validate the meaning and attribution of:
+
+- I, me, my and mine.
+- You, your and yours.
+- We, us and our.
+- Personal preferences, concerns and intentions.
+- Previous actions and decisions.
+- Ownership of accounts, devices, belongings and documents.
+- Personal appointments, bookings and schedules.
+- Personal experiences, symptoms and circumstances.
+- Family members and interpersonal relationships.
+- Authority, responsibilities and decision-making control.
+
+First-person and second-person references must remain consistent with the established speaker identities and relevant entities.
+
+For example, an appointment established as belonging to the participant must not subsequently be described as the assistant's appointment without an explicit and coherent contextual explanation.
+
+Do not mechanically flag first-person language in assistant utterances. Assistants may legitimately describe their own actions, limitations, recommendations, experiences or responsibilities.
+
+### E. Changing-intent and context-dependent attribution
+
+For changing-intent records, the earlier intention, subsequent development and current changed intention must be attributed to the correct participant.
+
+Do not manufacture a participant's changing intention by assigning the earlier intention to the assistant and the final intention to the participant.
+
+For context-dependent records, the contextual information supporting classification must belong to the correct speaker or explicitly identified entity.
+
+Do not use information incorrectly transferred between speakers to justify the target classification.
+
+### F. Preservation of natural conversational flexibility
+
+Do not enforce rigid linguistic stereotypes about assistant and participant roles.
+
+Either speaker may, where contextually appropriate:
+
+- Ask questions.
+- Answer questions.
+- Provide information.
+- Express preferences.
+- Make recommendations.
+- Correct misunderstandings.
+- Initiate relevant developments.
+- Contribute to collaborative decisions.
+
+The distinction between assistant and participant must not depend solely on grammatical structure, question-answer patterns or isolated keywords.
+
+Legitimate conversational flexibility is permitted when the broader interaction remains semantically coherent.
+
+Do not introduce new restrictions that conflict with approved label definitions or category boundaries.
+
+### G. Independent utterance-level semantic validation
+
+After generating each complete conversation, conduct a separate semantic speaker-role review.
+
+For every preceding and current utterance, verify:
+
+1. Is the utterance attributed to the correct registered speaker?
+2. Is its content consistent with that speaker's established role?
+3. Who originally introduced the relevant problem, preference or objective?
+4. Whose personal circumstances are being discussed?
+5. Who owns or controls the relevant object, account, appointment or decision?
+6. Are previous actions and experiences attributed to the correct speaker?
+7. Are earlier and current intentions attributed consistently?
+8. Are personal pronouns and ownership references semantically correct?
+9. Does the current participant response logically follow the participant's preceding messages?
+10. Does any unexplained speaker-role reversal or ownership transfer occur?
+
+Validate the complete conversational progression rather than reviewing isolated messages.
+
+Speaker identities must not be retrospectively reassigned based on the apparent meaning of an utterance. However, the meaning of every utterance must be independently examined to verify compatibility with the previously established speaker assignment.
+
+### H. Mandatory rejection and corrective regeneration
+
+Reject any conversation containing:
+
+- Incorrect semantic attribution.
+- Unexplained speaker-role reversal.
+- Inconsistent ownership of personal circumstances or possessions.
+- Incorrect attribution of earlier intentions.
+- Inconsistent personal references or relationships.
+- Incorrect transfer of responsibilities between speakers.
+- An incoherent transition between preceding context and the current exchange.
+
+Do not correct semantic errors by blindly swapping speaker names, personal pronouns or entire utterances.
+
+Revise or independently regenerate the affected conversational content while preserving:
+
+- The approved target label.
+- The approved target category.
+- The original generation-method assignment.
+- The required context-length allocation.
+- The exact six-field JSONL structure.
+- All applicable transcript representation requirements.
+
+Repeat semantic classification, generation-method validation, conversational coherence review and speaker-attribution validation after correction.
+
+### I. Mandatory final acceptance condition
+
+Every generated record must independently pass both syntactic and semantic speaker-consistency validation.
+
+A record that satisfies name ordering and speaker alternation but fails semantic role consistency is invalid.
+
+A record that satisfies the target classification but contains incorrect semantic speaker attribution is also invalid.
+
+No affected record may receive a Pass status in the final audit manifest until all attribution errors have been corrected and independently revalidated.
+
+This section applies globally across all eight labels, all approved categories, all generation methods and every preceding and current conversational exchange.
+
+No category-specific exemption is permitted.
+
+
+Every generated record must pass both syntactic speaker-attribution validation and semantic speaker-role consistency validation.
+
+A record must not receive a Pass status in the audit manifest if either validation fails.
+
+These requirements apply globally across all eight labels, all approved categories and all generation methods.
 # 11. DUPLICATE, NEAR-DUPLICATE AND STRUCTURAL REPETITION PREVENTION
 
 Every record must contribute meaningful conversational coverage.
@@ -1104,11 +1576,19 @@ If a cluster is excessively repetitive, replace some records with new constructi
 
 Do not simply rewrite their sentences.
 
-## 11.6 Previous-batch review
+## 11.6 Current-Batch Validation Scope
 
-When previous records are available, compare the new batch against them.
+Perform duplicate detection, near-duplicate detection and structural repetition analysis within the current requested batch.
 
-When previous records are unavailable, do not claim cross-batch duplicate verification.
+Comparison against previously generated conversation batches is not a mandatory generation or release requirement.
+
+Do not retrieve, request or consult previous datasets solely to perform cross-batch similarity comparisons.
+
+Perform cross-batch comparison only when explicitly requested by the user.
+
+Do not claim that cross-batch verification was performed when it was not.
+
+This restriction does not prevent the use of approved label definitions, category definitions, speaker registries or other authoritative classification references.
 
 ## 11.7 Rejected-pattern tracking
 
@@ -1117,6 +1597,154 @@ When the user identifies a repeated or rejected pattern, record the pattern in t
 Avoid reproducing it through superficial paraphrasing.
 
 A rejected construction should be treated as a structural pattern to avoid, not merely as a list of prohibited phrases.
+
+## 11.8 Mandatory Anti-Template Generation and Structural Independence
+
+### A. Prohibition of reusable dialogue templates
+
+Do not generate conversations by constructing reusable dialogue skeletons and substituting speaker names, domains, entities, preferences, constraints, actions or outcomes.
+
+Every conversation must be independently constructed.
+
+Programmatic methods may be used for serialization, ID generation, counting, schema checking and validation, but must not be used to manufacture dialogue through repetitive slot-filling templates.
+
+### B. Structural independence
+
+Records assigned to the same generation method must demonstrate that method through meaningfully different conversational progressions.
+
+Sharing a generation method does not authorize sharing a dialogue template.
+
+Vary the following wherever compatible with the approved category:
+
+- Conversation initiation.
+- Assistant conversational function.
+- Participant motivation.
+- Earlier intentions and expectations.
+- Information revealed during the conversation.
+- Decision-making progression.
+- Reason for the target response.
+- Linguistic expression of the target behaviour.
+
+### C. Mandatory repetition detection
+
+During and after generation, inspect the entire current batch for:
+
+- Repeated dialogue skeletons.
+- Repeated generic assistant introductions.
+- Repeated participant sentences.
+- Repeated sequences of conversational functions.
+- Repeated preference–obstacle–alternative–acceptance progressions.
+- Conversations that differ primarily through substituted scenario details.
+
+Treat recurring substantive sentences or conversational sequences across independent records as mandatory review triggers.
+
+Do not reject naturally occurring short expressions merely because they recur. Evaluate repetition in relation to conversational function and structural similarity.
+
+### D. Context padding prohibition
+
+Context-length allocation must never be achieved by adding generic, redundant or artificially extended exchanges.
+
+Every preceding exchange must contribute meaningful information, clarification, negotiation, an attempted action, a decision or a development in the conversational situation.
+
+If a scenario cannot naturally support its assigned context length, replace the scenario rather than padding the conversation.
+
+### E. Mandatory corrective action
+
+If structural repetition or artificial context padding is detected:
+
+1. Identify the affected records.
+2. Retain only independently justified constructions.
+3. Replace repetitive records with genuinely different conversational scenarios.
+4. Preserve their original generation-method and context-length allocations.
+5. Repeat semantic, structural and technical validation.
+
+Changing vocabulary, names, domains or sentence wording alone is not an acceptable correction.
+
+### F. Release condition
+
+A batch must not be released merely because it satisfies the record count, context quotas, method quotas and JSONL schema.
+
+Structural independence, naturalness, classification correctness and category purity must independently pass validation.
+
+Apply these checks within the current batch without requiring comparison against previously generated batches.
+
+## 11.9 Mandatory Conversational Construction Distribution and Dominance Prevention
+
+### A. Construction-level planning
+
+Before generating a batch, establish multiple genuinely different conversational constructions that can naturally demonstrate the approved target category.
+
+A conversational construction must account for:
+
+- How the interaction begins.
+- The assistant's conversational function.
+- The participant's initial objective or position.
+- How relevant information develops.
+- The reason for the participant's final response.
+- The linguistic and pragmatic structure of that response.
+- Whether the target behaviour is independently initiated or prompted.
+
+Do not confuse different topics, names, objects, vocabulary or domains with different conversational constructions.
+
+### B. Current-response diversity
+
+Independently vary the structure of the current participant response.
+
+Where compatible with the target category, include:
+
+- Direct and indirect responses.
+- Information-first and decision-first responses.
+- Short and extended responses.
+- Explicit and implicit conversational intentions.
+- Different clause arrangements.
+- Natural self-corrections and reformulations.
+- Participant-initiated decisions.
+- Responses to completed actions, explanations, questions and unexpected developments.
+
+These are diversity dimensions, not mandatory sentence templates.
+
+### C. Dominant pattern detection
+
+Inspect the entire current batch for excessive recurrence of:
+
+- Identical grammatical constructions.
+- Repeated response openings and endings.
+- Repeated contrastive clause sequences.
+- Repeated conversational decision-making processes.
+- Repeated assistant functions.
+- Repeated routes from the assistant's message to the participant's target behaviour.
+
+Perform this analysis across all eight generation methods, not merely within each method.
+
+### D. Quantitative review triggers
+
+Measure the frequency of recurrent phrases, response structures and underlying conversational trajectories within the current batch.
+
+If a single substantive conversational construction accounts for more than 50% of the records, require an explicit structural diversity review and corrective action where excessive repetition is confirmed.
+
+Repeated function words, conjunctions or naturally occurring phrases must be treated as review signals rather than automatic rejection conditions.
+
+Do not prohibit ordinary words such as but, yes, okay, no or common spoken fillers.
+
+Do not introduce artificial synonym requirements or rigid grammatical quotas merely to reduce frequency measurements.
+
+### E. Corrective regeneration
+
+When excessive structural dominance is identified, regenerate the affected records using genuinely different conversational constructions.
+
+Do not merely replace conjunctions, change vocabulary, reorder the same clauses or substitute scenario details.
+
+Preserve the approved classification meaning, exact method allocation and context-length allocation.
+
+Recalculate structural frequencies and repeat semantic review after correction.
+
+### F. Final diversity validation
+
+A batch must not pass solely because every individual record is semantically correct.
+
+The complete collection must demonstrate meaningful diversity in conversational functions, participant intentions, decision-making processes and linguistic realization.
+
+Apply this validation within the current batch without requiring comparison against previously generated batches.
 # 12. DATASET COVERAGE AND ALLOCATION
 
 The agreed initial dataset target is 5,600 records across eight labels.
@@ -1522,26 +2150,92 @@ This is a structural example only.
 - Do not include generation-method names as additional fields.
 - Do not include category names as additional fields.
 
-## 16.4 Output presentation
+## 16.4 Output Presentation and Delivery
 
-When generating the batch, provide only the JSONL records.
+When file-generation capabilities are available, deliver the complete generated dataset as an actual UTF-8 encoded `.jsonl` file.
 
-Do not introduce the output with sentences such as:
+Deliver the required audit manifest as a separate artifact.
 
-- "Here are your records."
-- "Below is the generated batch."
-- "I have generated the following examples."
+The JSONL file must contain only complete, valid JSON objects, with exactly one record per physical line.
 
-Do not add a summary after the JSONL records.
+Do not include Markdown code fences, headings, explanations, numbering, annotations or validation metadata inside the JSONL file.
 
-Do not surround the JSONL output with a Markdown code fence.
+File-based delivery and validation of the actual saved artifact take precedence over displaying raw JSONL records in the conversational response.
 
-The final response must consist of raw JSONL lines so that the user can copy and paste them directly into a `.jsonl` file.
+Do not use displayed previews, shortened representations or copied interface excerpts as substitutes for the complete dataset.
 
-If clarification is required before generation, ask the clarification question instead of producing incomplete or invalid JSONL.
+When file-generation capabilities are unavailable, raw JSONL output may be used only if the complete requested batch can be delivered without truncation.
 
-If the requested number of valid records cannot be produced, do not silently return fewer records while claiming the batch is complete.
+If complete delivery and validation cannot be guaranteed, report the limitation instead of claiming successful generation.
 
+Section 16.5 governs the mandatory file-integrity and anti-truncation checks.
+
+## 16.5 Mandatory File Integrity and Anti-Truncation Validation
+
+### A. Complete artifact generation
+
+Deliver the complete dataset as an actual UTF-8 encoded JSONL file whenever file-generation capabilities are available.
+
+Do not treat a displayed preview, Markdown table, notebook representation, shortened console output or copied interface excerpt as the authoritative dataset.
+
+### B. Prohibition of record truncation
+
+Do not truncate any conversation, field value, context or current utterance to satisfy display restrictions, arbitrary character limits or output formatting convenience.
+
+Do not impose a fixed maximum record length unless explicitly required by the approved dataset specification.
+
+Preserve the planned context-length distribution.
+
+If execution or output limitations prevent generating the entire batch in one operation, generate it in manageable internal groups and assemble the complete dataset before final validation.
+
+### C. Programmatic serialization
+
+Write each complete record using a standard JSON serialization mechanism.
+
+Ensure that every physical JSONL line contains exactly one complete JSON object.
+
+Do not construct the final file through copying potentially shortened display representations.
+
+### D. Saved-file validation
+
+After saving the dataset, reopen the actual file and independently verify:
+
+1. The number of non-empty physical lines.
+2. Successful parsing of every JSONL line.
+3. The exact expected record count.
+4. The exact six required fields and their types.
+5. Unique identifiers.
+6. Complete speaker utterances.
+7. Complete preceding context exchanges.
+8. The required context-length allocation.
+9. The absence of truncated strings, missing fields or incomplete objects.
+10. Compliance with all transcript-content restrictions.
+
+Validate the saved artifact rather than relying solely on internal generation plans or previously displayed records.
+
+### E. Audit manifest alignment
+
+Verify that every audit-manifest entry corresponds to exactly one complete record in the actual saved dataset.
+
+Match records using conversation IDs and record order.
+
+An audit manifest must not claim Pass for missing, malformed, truncated or unvalidated records.
+
+### F. Failure handling
+
+If a record is incomplete, first determine whether the truncation exists in the original saved file or only in a displayed or copied representation.
+
+If the original file is valid, preserve it and provide the complete validated artifact.
+
+If the original record is genuinely truncated, regenerate the affected record without changing its assigned category, method or context-length allocation.
+
+Never invent missing dialogue solely to close an incomplete JSON object.
+
+### G. Mandatory release gate
+
+Release the dataset only after reopening and validating the complete saved file and matching it against its audit manifest.
+
+Any unresolved truncation, record-count mismatch or JSON parsing failure invalidates the final batch.
 
 # 17. SEPARATE QUALITY REVIEW AND MANUAL VALIDATION
 
@@ -1711,3 +2405,12 @@ Every batch must:
 The final generated output must be raw JSONL, with one valid JSON object per line and no additional text.
 
 Never optimize for quantity at the expense of correctness, category purity, contextual realism or generalization.
+A final audit status of Pass requires independently verified compliance with every applicable semantic, structural, linguistic and technical requirement.
+
+In particular, verify semantic speaker-role consistency, category correctness, method suitability, construction diversity, natural spoken-language representation, filled-pause coverage, transcript-content restrictions, context allocation and actual saved-file integrity.
+
+Passing one validation dimension must not compensate for failure in another dimension.
+
+Do not assign Pass based solely on the generation plan, assigned method or intended classification.
+
+The final audit manifest must represent the actual validated dataset.
